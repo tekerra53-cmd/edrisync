@@ -17,6 +17,9 @@ import PortfolioSection from './components/PortfolioSection';
 import AdminDashboard from './components/AdminDashboard';
 import LegalPage from './components/LegalPage';
 import NotFoundPage from './components/NotFoundPage';
+import WebsiteBanner from './components/WebsiteBanner';
+import { defaultWebsiteBanner, getWebsiteBanner, WebsiteBanner as WebsiteBannerConfig } from './services/websiteBanner';
+import { supabase } from './lib/supabase';
 const AboutPage = lazy(() => import('./components/AboutPage'));
 const ServicesPage = lazy(() => import('./components/ServicesPage'));
 const ServiceDetailPage = lazy(() => import('./components/ServiceDetailPage'));
@@ -43,11 +46,24 @@ function PublicApp() {
   const [selectedService, setSelectedService] = useState<string | null>(() => window.location.pathname.startsWith('/services/') ? decodeURIComponent(window.location.pathname.slice('/services/'.length)) : null);
   const [loading, setLoading] = useState(true);
   const [path, setPath] = useState(window.location.pathname);
+  const [banner, setBanner] = useState<WebsiteBannerConfig>(defaultWebsiteBanner);
   const pendingScroll = useRef<any>(null);
+
+  const handleBannerVisibilityChange = (_visible: boolean, _height?: number) => {
+    // The website announcement renders as a fixed floating overlay, so it must
+    // not change document flow or hero/navigation spacing.
+  };
 
   useEffect(() => {
     const t = setTimeout(() => setLoading(false), 1900);
     return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    getWebsiteBanner().then(setBanner);
+    if (!supabase) return undefined;
+    const channel = supabase.channel('website-banner-live').on('postgres_changes', { event: '*', schema: 'public', table: 'managed_content', filter: 'key=eq.website_banner' }, () => { getWebsiteBanner().then(setBanner); }).subscribe();
+    return () => { supabase.removeChannel(channel); };
   }, []);
 
   useEffect(() => {
@@ -163,12 +179,13 @@ function PublicApp() {
     goLegal,
   };
 
-  return (
+return (
     <div className="min-h-screen" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
       {/* Initial loading screen */}
       <AnimatePresence>{loading && <Preloader />}</AnimatePresence>
 
       <PillNavbar refs={refs} />
+      <WebsiteBanner banner={banner} onVisibilityChange={handleBannerVisibilityChange} />
 
       {path === '/privacy-policy' ? <LegalPage type="privacy" onHome={goHome} /> : path === '/terms-and-conditions' ? <LegalPage type="terms" onHome={goHome} /> : path === '/cookie-policy' ? <LegalPage type="cookies" onHome={goHome} /> : path !== '/' && getPublicView(path) === 'home' ? <NotFoundPage onHome={goHome} /> : <>
       {/* Page sections */}
@@ -188,7 +205,7 @@ function PublicApp() {
             <CTASection sectionRef={ctaRef} />
           </>
         ) : view === 'services' ? (
-          <Suspense fallback={null}><ServicesPage onHome={goHome} /></Suspense>
+          <Suspense fallback={null}><ServicesPage onHome={goHome} onServiceDetail={goServiceDetail} onContact={() => goSection(ctaRef)} /></Suspense>
         ) : view === 'serviceDetail' ? (
           <Suspense fallback={null}><ServiceDetailPage serviceKey={selectedService} onHome={goHome} onServices={goServices} onServiceDetail={goServiceDetail} onContact={() => goSection(ctaRef)} /></Suspense>
         ) : view === 'insights' ? (
