@@ -81,8 +81,10 @@ function ProjectMeta({ project }) {
 }
 
 function ProjectTags({ project }) {
-  const tags = Array.isArray(project.tags) ? project.tags : [];
-  return <div className="flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-medium text-slate-500">{tag}</span>)}</div>;
+  const tags = Array.isArray(project.tags)
+    ? project.tags.filter((tag) => typeof tag === 'string' && tag.trim())
+    : [];
+  return <div className="flex flex-wrap gap-2">{tags.map((tag, index) => <span key={`${project.title}-${index}`} className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-medium text-slate-500">{tag.trim()}</span>)}</div>;
 }
 
 function ProjectVisual({ project, className }) {

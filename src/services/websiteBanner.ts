@@ -54,24 +54,24 @@ export function getBannerDismissalTimestamp(id: string, now = Date.now()): numbe
   if (typeof window === 'undefined') return null;
 
   const key = getBannerDismissalKey(id);
-  const raw = window.localStorage.getItem(key);
+  const raw = window.sessionStorage.getItem(key);
   if (!raw) return null;
 
   try {
     const value = JSON.parse(raw);
     if (typeof value?.dismissedAt !== 'number') {
-      window.localStorage.removeItem(key);
+      window.sessionStorage.removeItem(key);
       return null;
     }
 
     if (now - value.dismissedAt >= BANNER_DISMISS_COOLDOWN_MS) {
-      window.localStorage.removeItem(key);
+      window.sessionStorage.removeItem(key);
       return null;
     }
 
     return value.dismissedAt;
   } catch {
-    window.localStorage.removeItem(key);
+    window.sessionStorage.removeItem(key);
     return null;
   }
 }
@@ -82,7 +82,7 @@ export function isBannerDismissed(id: string, now = Date.now()) {
 
 export function dismissBanner(id: string, now = Date.now()) {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(getBannerDismissalKey(id), JSON.stringify({ dismissedAt: now }));
+  window.sessionStorage.setItem(getBannerDismissalKey(id), JSON.stringify({ dismissedAt: now }));
 }
 
 // Converts the original banner settings into the shared announcement contract.

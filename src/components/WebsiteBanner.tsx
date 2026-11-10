@@ -10,9 +10,16 @@ function safeHref(value?: string) {
     return candidate;
   }
 
+  const isBareDomain = /^(?:www\.)?(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?$/i.test(candidate);
+  const normalizedCandidate = /^[a-z][a-z\d+.-]*:/i.test(candidate)
+    ? candidate
+    : isBareDomain
+      ? `https://${candidate}`
+      : `/${candidate}`;
+
   try {
-    const url = new URL(candidate, window.location.origin);
-    return ['http:', 'https:'].includes(url.protocol) ? candidate : '';
+    const url = new URL(normalizedCandidate, window.location.origin);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
   } catch {
     return '';
   }
