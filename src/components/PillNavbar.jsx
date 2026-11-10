@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import edrisyncLogo from '../assests/img/edrisync-logo.png';
 
-export default function PillNavbar({ refs, announcementVisible = false }) {
+export default function PillNavbar({ refs, announcementVisible = false, announcementHeight = 64 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [hoveredService, setHoveredService] = useState(null);
@@ -33,10 +33,10 @@ export default function PillNavbar({ refs, announcementVisible = false }) {
   // Both bars are fixed, so the navbar sits a fixed offset below the
   // announcement bar regardless of scroll. When the announcement is
   // dismissed, the navbar moves up to the top.
-  const navTop = announcementVisible ? '64px' : '12px';
+  const navTop = announcementVisible ? `${announcementHeight + 12}px` : '12px';
   // Dropdown sits just below the navbar pill (navbar top + ~56px pill height)
   // and above the announcement bar in z-index.
-  const dropdownTop = announcementVisible ? '128px' : '76px';
+  const dropdownTop = announcementVisible ? `${announcementHeight + 76}px` : '76px';
 
   const navItems = [
     { label: 'Home', action: refs?.goHome },
@@ -49,35 +49,28 @@ export default function PillNavbar({ refs, announcementVisible = false }) {
 
   const serviceItems = [
     {
+      label: 'Digital Transformation',
+      subServices: ['Business Process Optimization', 'Workflow Automation', 'Document Digitization', 'Digital Workplace Transformation', 'Operational Efficiency'],
+    },
+    {
       label: 'Cybersecurity',
-      subServices: [
-        'Security assessments',
-        'Penetration testing',
-        'SOC',
-      ],
+      subServices: ['Security Assessments', 'Penetration Testing', 'SOC Services', 'Vulnerability Management', 'Incident Response', 'Email & Identity Security'],
     },
     {
       label: 'GRC & Compliance',
-      subServices: [
-        'GRC program design',
-        'ISO 27001 readiness',
-      ],
+      subServices: ['IT Governance', 'Risk Management', 'Compliance Advisory', 'Audit Readiness', 'Data Protection', 'Data Localization'],
     },
     {
-      label: 'Microsoft Enablement',
+      label: 'Microsoft & Cloud',
       serviceKey: 'Microsoft & Digital Workplace',
-      subServices: [
-        'Microsoft 365 enablement',
-        'Azure cloud solutions',
-      ],
+      subServices: ['Microsoft 365', 'Exchange & Email Services', 'Entra ID & Identity Management', 'Microsoft Defender & Security Center', 'Microsoft Sentinel & SIEM', 'SharePoint & Information Management', 'Teams & Collaboration', 'Power Platform & Automation', 'Dynamics 365 Business Central', 'Cloud & Hybrid Enablement'],
     },
     {
-      label: 'Digital Transformation',
-      subServices: [
-        'Workflow automation',
-        'Systems integration',
-      ],
+      label: 'IT Infrastructure',
+      subServices: ['Network Infrastructure', 'Server & Systems Administration', 'Endpoint & Device Management', 'Backup & Recovery', 'IT Support & Maintenance', 'Infrastructure Modernization'],
     },
+    { label: 'Technology Advisory', subServices: ['IT Strategy & Planning', 'Digital Transformation Advisory', 'Technology Assessments', 'IT Procurement & Vendor Advisory', 'IT Service Management', 'Technology Risk Advisory'] },
+    { label: 'Business Systems & APIs', subServices: ['Business Systems Enablement', 'FX Rate API Solutions', 'API Adoption Coordination', 'Client Onboarding & First-Line Support'] },
   ];
 
   const handleNav = (item) => {
@@ -333,7 +326,7 @@ export default function PillNavbar({ refs, announcementVisible = false }) {
                               {service.subServices.map((subService) => (
                                 <li key={subService}>
                                   <button
-                                    onClick={() => handleNav({ action: () => refs?.goServiceDetail?.(service.serviceKey || service.label) })}
+                                    onClick={() => handleNav({ action: () => refs?.goServiceDetail?.(subService) })}
                                     className="w-full rounded-lg px-3 py-2 text-left text-xs leading-snug text-[#526076] transition-colors hover:bg-[#ffffff] hover:text-[#000741]"
                                   >
                                     {subService}

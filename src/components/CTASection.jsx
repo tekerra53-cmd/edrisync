@@ -104,12 +104,12 @@ export default function CTASection({ sectionRef }) {
               Request a Consultation
             </p>
             <h2 className="text-[#000741] font-light leading-tight" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
-              Talk to EDRISYNC
+              Let’s Make Technology Work
               <br />
-              about your challenge.
+              Better for Your Business.
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 [text-align:justify] [text-align-last:left] text-[#53647B]">
-              Share your business problem and we'll put together a no-obligation conversation, connecting cybersecurity, GRC, Microsoft enablement, and digital transformation into one coordinated plan.
+              Every organization has different challenges, priorities and resources. We work with you to understand your requirements, identify practical opportunities and determine the right path forward.
             </p>
           </motion.div>
 
@@ -141,9 +141,9 @@ export default function CTASection({ sectionRef }) {
             style={{ color: '#53647B' }}
           >
             {[
-              'No sales pitch, just an honest conversation',
-              'Integrated approach across all 4 service areas',
-              'Response within 2 business hours',
+              'Practical advice tailored to your priorities',
+              'Connected support across seven service areas',
+              'A clear next step for your technology needs',
             ].map((text) => (
               <div key={text} className="flex items-center gap-2.5">
                 <CheckCircle className="w-4 h-4 shrink-0" style={{ color: '#087fd1' }} />
@@ -266,6 +266,9 @@ export default function CTASection({ sectionRef }) {
                     <option value="grc">GRC & Compliance</option>
                     <option value="microsoft">Microsoft & Digital Workplace</option>
                     <option value="digital-transformation">Digital Transformation</option>
+                    <option value="it-infrastructure">IT Infrastructure</option>
+                    <option value="technology-advisory">Business & Technology Advisory</option>
+                    <option value="business-systems">Business Systems & APIs</option>
                     <option value="general">Not sure, let's talk</option>
                   </select>
                 </div>

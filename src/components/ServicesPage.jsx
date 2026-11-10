@@ -1,152 +1,19 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Shield, FileCheck, Landmark, Settings } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, Cloud, FileCheck, Network, Settings, Shield, Workflow } from 'lucide-react';
 
-const servicePillars = [
-  {
-    icon: Shield,
-    title: 'Cybersecurity',
-    short: 'Threat assessment through incident response, with security built into every layer.',
-    desc: 'We assess your current security posture, design zero-trust architectures, implement Microsoft Defender and endpoint protection, monitor for threats, and prepare you for any incident, all while connecting back to your governance and compliance requirements.',
-    capabilities: ['Security assessments', 'Microsoft Defender XDR', 'Endpoint & network security', 'Threat monitoring', 'Incident response'],
-    accent: '#087fd1',
-    gradient: 'linear-gradient(135deg, #087fd1 0%, #4FA6FF 100%)',
-  },
-  {
-    icon: FileCheck,
-    title: 'GRC & Compliance',
-    short: 'Governance, risk, and compliance frameworks aligned to your business and regulatory landscape.',
-    desc: 'From IT governance and risk assessment to policy development, regulatory readiness, and audit preparation, we turn compliance from a burden into a competitive advantage.',
-    capabilities: ['IT governance', 'Risk assessment', 'Policy & controls', 'Audit readiness', 'Data governance'],
-    accent: '#087fd1',
-    gradient: 'linear-gradient(135deg, #087fd1 0%, #4FA6FF 100%)',
-  },
-  {
-    icon: Landmark,
-    title: 'Microsoft & Digital Workplace',
-    short: 'Maximize your Microsoft investment with secure, collaborative digital workplaces.',
-    desc: 'We architect and implement secure Microsoft 365, Azure, and identity solutions, including Defender, Conditional Access, SharePoint, and Teams, that empower your workforce while meeting your security and compliance standards.',
-    capabilities: ['Microsoft 365', 'Azure', 'Identity & Access', 'Defender XDR', 'SharePoint & Teams'],
-    accent: '#087fd1',
-    gradient: 'linear-gradient(135deg, #087fd1 0%, #4FA6FF 100%)',
-  },
-  {
-    icon: Settings,
-    title: 'Digital Transformation',
-    short: 'Paper to digital to automated to measurable. Optimize your business processes at every stage.',
-    desc: 'We discover inefficiencies, digitize paper workflows, automate repetitive tasks, and integrate your systems into a cohesive, measurable digital operating model.',
-    capabilities: ['Process discovery', 'Paper-to-digital', 'Workflow automation', 'Business systems integration', 'Digital workplace'],
-    accent: '#087fd1',
-    gradient: 'linear-gradient(135deg, #087fd1 0%, #4FA6FF 100%)',
-  },
+export const servicePillars = [
+  { icon: Workflow, title: 'Digital Transformation & Business Optimization', key: 'Digital Transformation', text: 'Improve the way your business works through process optimization, automation, digitization and connected digital workplace solutions.', capabilities: ['Business Process Optimization', 'Workflow Automation', 'Document Digitization', 'Digital Workplace Transformation', 'Operational Efficiency'] },
+  { icon: Shield, title: 'Cybersecurity & Resilience', key: 'Cybersecurity', text: 'Identify security weaknesses, improve threat visibility and strengthen your ability to prevent, detect and respond to cyber threats.', capabilities: ['Security Assessments', 'Penetration Testing', 'SOC Services', 'Vulnerability Management', 'Incident Response', 'Email & Identity Security'] },
+  { icon: FileCheck, title: 'Governance, Risk, Compliance & Data Governance', key: 'GRC & Compliance', text: 'Establish stronger governance, manage business and technology risks, improve controls and address relevant compliance obligations.', capabilities: ['IT Governance', 'Risk Management', 'Compliance Advisory', 'Audit Readiness', 'Data Protection', 'Data Localization'] },
+  { icon: Cloud, title: 'Microsoft & Cloud Enablement', key: 'Microsoft & Digital Workplace', text: 'Deploy, secure and optimize Microsoft 365, Exchange, Microsoft Security, Sentinel, SharePoint, Teams and business applications.', capabilities: ['Microsoft 365', 'Exchange & Email Services', 'Entra ID', 'Microsoft Defender', 'Microsoft Sentinel', 'Power Platform'] },
+  { icon: Network, title: 'IT Infrastructure & Managed Technology Services', key: 'IT Infrastructure', text: 'Build a more reliable technology foundation through network modernization, server administration, endpoint management, backup and technical support.', capabilities: ['Network Infrastructure', 'Server Administration', 'Endpoint Management', 'Backup & Recovery', 'IT Support', 'Infrastructure Modernization'] },
+  { icon: BriefcaseBusiness, title: 'Business & Technology Advisory', key: 'Technology Advisory', text: 'Make informed technology decisions through IT strategy, technology assessments, procurement advisory and operational improvement planning.', capabilities: ['IT Strategy', 'Digital Transformation Advisory', 'Technology Assessments', 'Procurement Advisory', 'IT Service Management', 'Technology Risk'] },
+  { icon: Settings, title: 'Business Systems & API Solutions', key: 'Business Systems & APIs', text: 'Connect business requirements with practical software and API-based solutions, including FX Rate API services, client onboarding and first-line support.', capabilities: ['Business Systems Enablement', 'FX Rate API Solutions', 'API Adoption Coordination', 'Client Onboarding & Support'] },
 ];
 
-function ServiceCard({ service, index }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, delay: index * 0.12, ease: [0.25, 0.1, 0.25, 1] }}
-      whileHover={{ y: -4 }}
-      className="group bg-white rounded-2xl p-8 cursor-default transition-shadow duration-300"
-      style={{ border: '1px solid rgba(4,7,32,0.07)', boxShadow: '0 8px 30px rgba(4,7,32,0.06)' }}
-    >
-      <div className="flex items-start gap-5">
-        <div
-          className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
-          style={{ background: service.gradient, boxShadow: '0 8px 20px rgba(40,87,184,0.22)' }}
-        >
-          <service.icon className="w-7 h-7 text-white" strokeWidth={1.5} />
-        </div>
-        <div className="flex-1">
-          <h3 className="text-2xl font-bold mb-2" style={{ color: '#000741' }}>
-            {service.title}
-          </h3>
-          <p className="text-gray-600 text-[14px] leading-relaxed mb-4">{service.desc}</p>
-          <div className="flex flex-wrap gap-2">
-            {service.capabilities.map((cap) => (
-              <span
-                key={cap}
-                className="text-[10px] font-medium uppercase tracking-[0.1em] px-2.5 py-1 rounded-full"
-                style={{ background: 'rgba(8,127,209,0.08)', color: service.accent }}
-              >
-                {cap}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-export default function ServicesPage({ onHome }) {
-  return (
-    <div style={{ backgroundColor: '#f7f9fd', minHeight: '100vh' }} className="min-h-screen">
-      {/* Header */}
-      <header className="relative overflow-hidden pb-14 pt-32" style={{ background: 'linear-gradient(135deg, #087fd1 0%, #4FA6FF 100%)' }}>
-        <div
-          className="absolute inset-0 pointer-events-none opacity-30"
-          style={{ background: 'radial-gradient(circle at 20% 20%, rgba(8,127,209,0.45), transparent 45%), radial-gradient(circle at 85% 60%, rgba(40,87,184,0.35), transparent 45%)' }}
-        />
-        <div className="relative w-full" style={{ paddingLeft: 'clamp(1.5rem, 8%, 9rem)', paddingRight: 'clamp(1.5rem, 5%, 5rem)' }}>
-          <button
-            onClick={onHome}
-            className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-6"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to home
-          </button>
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em]" style={{ color: '#087fd1' }}>
-            Our Services
-          </p>
-          <h1 className="text-4xl lg:text-[2.8rem] font-light leading-tight text-white">
-            Cybersecurity. GRC. Microsoft. <span className="font-medium">Digital Transformation.</span>
-          </h1>
-          <p className="mt-4 max-w-2xl leading-7 [text-align:justify] [text-align-last:left] text-white/70">
-            We position technology as a strategic business enabler, connecting cybersecurity, governance, Microsoft enablement, and digital transformation into one coordinated offering.
-          </p>
-        </div>
-      </header>
-
-      {/* Introduction */}
-      <div className="w-full py-14" style={{ paddingLeft: 'clamp(1.5rem, 8%, 9rem)', paddingRight: 'clamp(1.5rem, 5%, 5rem)' }}>
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-2xl text-sm leading-7 [text-align:justify] [text-align-last:left] text-gray-500"
-        >
-          Rather than treating each service area in isolation, we connect them so your security strategy aligns with your compliance obligations, your Microsoft investment supports your transformation goals, and every recommendation ties back to measurable business outcomes.
-        </motion.p>
-      </div>
-
-      {/* Service pillars grid */}
-      <div className="w-full pb-28" style={{ paddingLeft: 'clamp(1.5rem, 8%, 9rem)', paddingRight: 'clamp(1.5rem, 5%, 5rem)' }}>
-        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
-          {servicePillars.map((service, i) => (
-            <ServiceCard key={service.title} service={service} index={i} />
-          ))}
-        </div>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-20"
-        >
-          <a
-            href="#"
-            onClick={(e) => { e.preventDefault(); onHome(); }}
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-[#000741] transition-all duration-200 hover:gap-3"
-          >
-            Request a consultation
-            <ArrowRight className="h-4 w-4 text-[#087fd1] transition-colors group-hover:text-[#2857b8]" />
-          </a>
-        </motion.div>
-      </div>
-    </div>
-  );
+export default function ServicesPage({ onHome, onServiceDetail, onContact }) {
+  return <div className="min-h-screen bg-[#f7f9fd] pt-0 text-[#000741]">
+    <header className="relative overflow-hidden bg-[#000741] px-6 pb-20 pt-32 lg:pb-28"><div className="absolute inset-0 bg-[radial-gradient(circle_at_82%_12%,rgba(40,87,184,.45),transparent_35%),radial-gradient(circle_at_12%_90%,rgba(8,127,209,.25),transparent_42%)]" /><div className="relative mx-auto max-w-6xl"><button onClick={onHome} className="mb-9 inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"><ArrowLeft className="h-4 w-4" /> Back to home</button><p className="text-xs font-semibold uppercase tracking-[.3em] text-[#B1B6CE]">Our services</p><h1 className="mt-4 max-w-4xl text-4xl font-light leading-[1.08] text-white sm:text-5xl lg:text-[4rem]">Technology. Transformation. <span className="text-[#B1B6CE]">Trust.</span></h1><p className="mt-6 max-w-3xl text-[15px] leading-7 text-slate-300">EDRISYNC helps businesses improve how they operate, make better use of technology and build more secure, efficient and resilient organizations.</p><div className="mt-9 flex flex-wrap gap-3"><button onClick={onContact} className="rounded-xl bg-[#087fd1] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2857b8]">Discuss Your Requirements</button><button onClick={() => document.getElementById('service-areas')?.scrollIntoView({ behavior: 'smooth' })} className="rounded-xl border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">Explore Our Services</button></div></div></header>
+    <main id="service-areas" className="mx-auto max-w-6xl px-6 py-20 lg:py-28"><motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-3xl"><p className="text-xs font-semibold uppercase tracking-[.3em] text-[#087fd1]">Our integrated service areas</p><h2 className="mt-4 text-3xl font-light leading-tight sm:text-4xl">Technology connected to the outcomes that matter to your business.</h2><p className="mt-5 text-[15px] leading-7 text-slate-600">We bring together digital transformation, Microsoft technologies, cybersecurity, governance, infrastructure and business technology advisory to address the challenges organizations face as they grow and evolve.</p></motion.div><div className="mt-14 grid gap-6 lg:grid-cols-2">{servicePillars.map((service, index) => { const Icon = service.icon; return <motion.article key={service.key} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: .5, delay: index * .05 }} className="group rounded-[1.5rem] border border-slate-950/[.07] bg-white p-7 shadow-[0_10px_30px_rgba(4,7,32,.05)]"><div className="flex items-start gap-5"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#000741,#2857b8)]"><Icon className="h-6 w-6 text-white" /></div><div><h3 className="text-xl font-semibold leading-snug">{service.title}</h3></div></div><p className="mt-5 text-sm leading-6 text-slate-600">{service.text}</p><div className="mt-5 flex flex-wrap gap-2">{service.capabilities.slice(0, 4).map((cap) => <span key={cap} className="rounded-full bg-[#087fd1]/[.08] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[.08em] text-[#087fd1]">{cap}</span>)}</div><button onClick={() => onServiceDetail?.(service.key)} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#000741] transition-all hover:gap-3">Explore service <ArrowRight className="h-4 w-4 text-[#087fd1]" /></button></motion.article>; })}</div></main>
+  </div>;
 }

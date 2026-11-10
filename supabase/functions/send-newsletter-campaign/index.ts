@@ -13,7 +13,7 @@ function escapeHtml(value: string) {
 
 function getJwtClaims(token: string) {
   try {
-    const payload = token.split('.')[1]?.replace(/-/g, '+').replace(/_/g, '/');
+nst payload = token.split('.')[1]?.replace(/-/g, '+').replace(/_/g, '/');
     return payload ? JSON.parse(atob(payload)) : null;
   } catch { return null; }
 }

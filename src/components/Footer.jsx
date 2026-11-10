@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
-import { LOGO_URL } from '../constants/site';
+import edrisyncLogo from '../assests/img/edrisync-logo.png';
 import { subscribeToUpdates } from '../services/newsletter';
 
 const LinkedinIcon = ({ className }) => <svg className={className} viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>;
@@ -71,7 +71,10 @@ export default function Footer({ refs }) {
           className="grid gap-14 border-b border-white/10 pb-14 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-16"
         >
           <div>
-            <img src={LOGO_URL} alt="Edrisync" className="h-10 w-auto" style={{ filter: 'brightness(0) invert(1)' }} draggable={false} />
+            <div className="flex items-center gap-3">
+              <img src={edrisyncLogo} alt="EdriSync" className="h-10 w-auto" style={{ filter: 'brightness(0) invert(1)' }} draggable={false} />
+              <span className="text-lg font-medium tracking-[-.03em] text-white">EdriSync</span>
+            </div>
             <p className="mt-6 max-w-sm text-[15px] leading-7 text-slate-300">Cybersecurity, governance, Microsoft enablement, and digital transformation for organizations ready to move with confidence.</p>
             <div className="mt-8 space-y-4 text-sm">
               <a href="mailto:info@edrisync.com" className="group flex items-center gap-3 transition-colors hover:text-white"><Mail className="h-4 w-4 text-[#B1B6CE] transition-transform group-hover:-translate-y-0.5" /> info@edrisync.com</a>

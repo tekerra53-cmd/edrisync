@@ -547,7 +547,53 @@ const focusDetails = {
   ],
 };
 
-export const subServicePageKeys = new Set(Object.keys(subServices));
+const additionalServiceGroups = {
+  'Digital Transformation': ['Business Process Optimization', 'Workflow Automation', 'Document Digitization', 'Digital Workplace Transformation', 'Operational Efficiency'],
+  Cybersecurity: ['Security Assessments', 'Penetration Testing', 'SOC Services', 'Vulnerability Management', 'Incident Response', 'Email & Identity Security'],
+  'GRC & Compliance': ['IT Governance', 'Risk Management', 'Compliance Advisory', 'Audit Readiness', 'Data Protection', 'Data Localization'],
+  'Microsoft & Digital Workplace': ['Microsoft 365', 'Exchange & Email Services', 'Entra ID & Identity Management', 'Microsoft Defender & Security Center', 'Microsoft Sentinel & SIEM', 'SharePoint & Information Management', 'Teams & Collaboration', 'Power Platform & Automation', 'Dynamics 365 Business Central', 'Cloud & Hybrid Enablement'],
+  'IT Infrastructure': ['Network Infrastructure', 'Server & Systems Administration', 'Endpoint & Device Management', 'Backup & Recovery', 'IT Support & Maintenance', 'Infrastructure Modernization'],
+  'Technology Advisory': ['IT Strategy & Planning', 'Digital Transformation Advisory', 'Technology Assessments', 'IT Procurement & Vendor Advisory', 'IT Service Management', 'Technology Risk Advisory'],
+  'Business Systems & APIs': ['Business Systems Enablement', 'FX Rate API Solutions', 'API Adoption Coordination', 'Client Onboarding & First-Line Support'],
+};
+
+const parentDetails = {
+  'Digital Transformation': { label: 'Digital Transformation', icon: Workflow, visual: 'workflow', focus: ['Process understanding', 'Workflow improvement', 'Digital collaboration', 'Operational ownership'] },
+  Cybersecurity: { label: 'Cybersecurity', icon: ShieldCheck, visual: 'surface', focus: ['Risk visibility', 'Protective controls', 'Detection readiness', 'Response coordination'] },
+  'GRC & Compliance': { label: 'GRC & Compliance', icon: FileCheck2, visual: 'governance', focus: ['Governance responsibilities', 'Risk and controls', 'Evidence and review', 'Continuous improvement'] },
+  'Microsoft & Digital Workplace': { label: 'Microsoft & Cloud', icon: Cloud, visual: 'workspace', focus: ['Microsoft administration', 'Identity and access', 'Collaboration', 'Security configuration'] },
+  'IT Infrastructure': { label: 'IT Infrastructure', icon: Network, visual: 'integration', focus: ['Reliable operations', 'Systems management', 'Continuity planning', 'Technical support'] },
+  'Technology Advisory': { label: 'Technology Advisory', icon: SearchCheck, visual: 'readiness', focus: ['Business requirements', 'Technology assessment', 'Investment priorities', 'Implementation planning'] },
+  'Business Systems & APIs': { label: 'Business Systems & APIs', icon: GitBranch, visual: 'integration', focus: ['Business requirements', 'System connectivity', 'Information flow', 'Provider coordination'] },
+};
+
+const generatedSubServices = Object.fromEntries(Object.entries(additionalServiceGroups).flatMap(([parent, names]) => names.map((name) => {
+  const detail = parentDetails[parent];
+  return [name, {
+    parent,
+    parentLabel: detail.label,
+    icon: detail.icon,
+    headline: `${name}: practical support built around your business needs.`,
+    intro: `A focused ${name.toLowerCase()} service designed to improve clarity, consistency and operational confidence within your ${detail.label.toLowerCase()} environment.`,
+    overview: `EDRISYNC works with your team to understand the current situation, clarify requirements and support a practical ${name.toLowerCase()} approach. The work is shaped around agreed scope, responsibilities, existing technology and the business outcomes that matter to your organisation.`,
+    focus: detail.focus,
+    deliverables: [`Current-state ${name.toLowerCase()} review`, 'Practical recommendations and priorities', 'Agreed implementation or coordination plan', 'Documentation and next-step guidance'],
+    outcomes: ['Clearer priorities and ownership', 'A practical path for improvement', 'More consistent ways of working', 'Useful information for informed decisions'],
+    steps: ['Understand the current need', 'Define scope and priorities', 'Deliver agreed activities', 'Review outcomes and next steps'],
+    visual: detail.visual,
+  }];
+})));
+
+const subServiceAliases = {
+  'Security Assessments': 'Security assessments',
+  'Penetration Testing': 'Penetration testing',
+  'SOC Services': 'SOC',
+  'IT Governance': 'GRC program design',
+  'Microsoft 365': 'Microsoft 365 enablement',
+  'Workflow Automation': 'Workflow automation',
+};
+
+export const subServicePageKeys = new Set([...Object.keys(subServices), ...Object.keys(generatedSubServices), ...Object.keys(subServiceAliases)]);
 
 function Reveal({ children, className = '', delay = 0 }) {
   return (
@@ -722,12 +768,16 @@ function ServiceBlueprint({ type, Icon, serviceKey }) {
 }
 
 export default function SubServiceDetailPage({ serviceKey, onParentService, onServices, onContact }) {
-  const service = subServices[serviceKey];
+  const resolvedKey = subServiceAliases[serviceKey] || serviceKey;
+  const service = subServices[resolvedKey] || generatedSubServices[serviceKey];
   if (!service) return null;
   const Icon = service.icon;
-  const delivery = serviceDelivery[serviceKey];
-  const deepDive = serviceDeepDives[serviceKey];
-  const operatingModel = serviceOperatingModels[serviceKey];
+  const delivery = serviceDelivery[resolvedKey] || { intro: `A practical ${serviceKey.toLowerCase()} engagement begins with your current environment and agreed priorities.`, stages: [['Understand the need', 'Clarify the business context, stakeholders and required outcome.'], ['Define the approach', 'Agree scope, responsibilities and a practical sequence of work.'], ['Deliver the agreed work', 'Complete the agreed activities with relevant coordination and documentation.'], ['Review and improve', 'Confirm next steps, ownership and opportunities for improvement.']] };
+  const deepDive = serviceDeepDives[resolvedKey] || { visual: service.visual || 'integration', eyebrow: 'Focused support', heading: `${serviceKey}, shaped around your environment.`, intro: service.overview, cards: [['Business context', 'Start with the need, process and people involved.'], ['Practical scope', 'Agree responsibilities and relevant requirements.'], ['Coordinated delivery', 'Support implementation activities within the agreed scope.'], ['Useful next steps', 'Document priorities and ownership for what follows.']] };
+  const operatingModel = serviceOperatingModels[resolvedKey] || [['Understand', 'Review the current situation and required outcome.'], ['Coordinate', 'Align stakeholders, dependencies and agreed activities.'], ['Improve', 'Support practical next steps and ongoing ownership.']];
+  const examples = serviceExamples[resolvedKey] || [['When priorities are unclear', `Clarify the role of ${serviceKey.toLowerCase()} in the wider business and technology environment.`], ['During a change initiative', 'Coordinate requirements, stakeholders and practical implementation needs.'], ['For ongoing improvement', 'Create a more structured basis for ownership, support and review.']];
+  const questions = serviceQuestions[resolvedKey] || [[`How is ${serviceKey.toLowerCase()} scoped?`, 'We begin by agreeing the business need, stakeholders, relevant systems and expected responsibilities before confirming the work.'], ['Can this work alongside existing technology?', 'Yes. The approach is shaped around the current environment and agreed requirements rather than assuming a replacement is needed.'], ['What happens after the initial work?', 'We document findings, agreed actions and appropriate ownership so your team has a clear basis for the next step.']];
+  const focus = focusDetails[resolvedKey] || service.focus.map((item) => `A practical focus area for ${item.toLowerCase()} within the agreed service scope.`);
   const [activeStage, setActiveStage] = useState(0);
   const [openQuestion, setOpenQuestion] = useState(0);
 
@@ -807,7 +857,7 @@ export default function SubServiceDetailPage({ serviceKey, onParentService, onSe
               {service.focus.map((item, index) => (
                 <Reveal key={item} delay={index * 0.06} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(4,7,32,.04)]">
                   <h3 className="mt-5 text-base font-semibold">{item}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{focusDetails[serviceKey][index]}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{focus[index]}</p>
                 </Reveal>
               ))}
             </div>
@@ -945,7 +995,7 @@ export default function SubServiceDetailPage({ serviceKey, onParentService, onSe
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {operatingModel.map(([title, description], index) => (
                 <Reveal key={title} delay={index * 0.07} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_28px_rgba(4,7,32,.04)]">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e5f3ff] text-sm font-bold text-[#087fd1]">0{index + 1}</span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e5f3ff] text-[#087fd1]"><Check className="h-4 w-4" /></span>
                   <h3 className="mt-8 text-lg font-semibold">{title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">{description}</p>
                 </Reveal>
@@ -1017,7 +1067,7 @@ export default function SubServiceDetailPage({ serviceKey, onParentService, onSe
             <p className="mt-4 text-base leading-relaxed text-slate-600">Every engagement is shaped around your circumstances. These examples show the kinds of challenges this service can help address.</p>
           </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {serviceExamples[serviceKey].map(([title, description], index) => (
+            {examples.map(([title, description], index) => (
               <Reveal key={title} delay={index * 0.07} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_28px_rgba(4,7,32,.04)] transition duration-300 hover:-translate-y-1 hover:border-[#087fd1]/30 hover:shadow-[0_18px_40px_rgba(4,7,32,.10)]">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e5f3ff] text-[#087fd1]">
                   {index === 0 ? <Network className="h-5 w-5" /> : index === 1 ? <Workflow className="h-5 w-5" /> : <ShieldCheck className="h-5 w-5" />}
@@ -1040,7 +1090,7 @@ export default function SubServiceDetailPage({ serviceKey, onParentService, onSe
               </div>
             </Reveal>
             <div className="space-y-3">
-              {serviceQuestions[serviceKey].map(([question, answer], index) => {
+              {questions.map(([question, answer], index) => {
                 const isOpen = openQuestion === index;
                 const answerId = `service-answer-${serviceKey.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${index}`;
                 return (
