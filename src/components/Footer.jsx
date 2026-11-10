@@ -9,15 +9,29 @@ const TwitterIcon = ({ className }) => <svg className={className} viewBox="0 0 2
 const FacebookIcon = ({ className }) => <svg className={className} viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>;
 
 const columns = [
-  { title: 'Services', links: ['Cybersecurity', 'GRC & Compliance', 'Microsoft & Digital Workplace', 'Digital Transformation'] },
-  { title: 'Company', links: ['About Us', 'Industries', 'Insights', 'Case Studies'] },
+  {
+    title: 'Services',
+    links: [
+      'Digital Transformation',
+      'Cybersecurity',
+      'GRC & Compliance',
+      'Microsoft & Digital Workplace',
+      'IT Infrastructure',
+      'Technology Advisory',
+      'Business Systems & APIs',
+    ],
+  },
+  { title: 'Company', links: ['About', 'Industries', 'Insights', 'Case Studies'] },
 ];
 
 const serviceKeys = {
+  'Digital Transformation': 'Digital Transformation',
   Cybersecurity: 'Cybersecurity',
   'GRC & Compliance': 'GRC & Compliance',
   'Microsoft & Digital Workplace': 'Microsoft & Digital Workplace',
-  'Digital Transformation': 'Digital Transformation',
+  'IT Infrastructure': 'IT Infrastructure',
+  'Technology Advisory': 'Technology Advisory',
+  'Business Systems & APIs': 'Business Systems & APIs',
 };
 
 const socials = [
@@ -48,7 +62,7 @@ export default function Footer({ refs }) {
   const navigate = (link) => {
     if (serviceKeys[link]) {
       refs?.goServiceDetail?.(serviceKeys[link]);
-    } else if (link === 'About Us') {
+    } else if (link === 'About') {
       refs?.goAbout?.();
     } else if (link === 'Industries') {
       refs?.goSection?.(refs?.industries);

@@ -119,7 +119,9 @@ export default function HeroSection({ sectionRef, refs }) {
           </motion.div>
 
         </div>
-        <DigitalGlobe />
+        <div className="hidden md:block">
+          <DigitalGlobe />
+        </div>
       </div>
 
     </section>

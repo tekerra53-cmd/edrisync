@@ -19,7 +19,7 @@ function CaseStudyVisual({ project }) {
   );
 }
 
-export default function CaseStudiesPage({ onHome }) {
+export default function CaseStudiesPage({ onHome, onContact }) {
   const caseStudies = projects.slice(1);
 
   return (
@@ -32,7 +32,7 @@ export default function CaseStudiesPage({ onHome }) {
           <p className="mt-7 max-w-2xl text-lg leading-8 [text-align:justify] [text-align-last:left] text-slate-600">Explore the programs behind our approach to governance, secure workplaces, transformation, and identity.</p>
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-6xl gap-6 md:grid-cols-2">
+        <div className="mt-16 grid w-full gap-6 md:grid-cols-2">
           {caseStudies.map((project, index) => {
             const Icon = project.icon;
             return (
@@ -49,7 +49,7 @@ export default function CaseStudiesPage({ onHome }) {
           })}
         </div>
 
-        <div className="mt-20 rounded-2xl bg-[#000741] px-7 py-12 text-center text-white sm:px-12"><h2 className="text-3xl font-light">Have a challenge worth solving?</h2><p className="mx-auto mt-4 max-w-xl text-white/65">Let’s talk about the outcome your organization needs next.</p><button onClick={onHome} className="mt-7 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-colors hover:bg-[#B1B6CE]" style={{ backgroundColor: '#B1B6CE', color: '#000741' }}>Start a conversation <ArrowUpRight className="h-4 w-4" /></button></div>
+        <div className="mt-20 rounded-2xl bg-[#000741] px-7 py-12 text-center text-white sm:px-12"><h2 className="text-3xl font-light">Have a challenge worth solving?</h2><p className="mx-auto mt-4 max-w-xl text-white/65">Let’s talk about the outcome your organization needs next.</p><button onClick={onContact || onHome} className="mt-7 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-colors hover:bg-[#B1B6CE]" style={{ backgroundColor: '#B1B6CE', color: '#000741' }}>Start a conversation <ArrowUpRight className="h-4 w-4" /></button></div>
       </div>
     </section>
   );

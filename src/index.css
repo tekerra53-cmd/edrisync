@@ -101,12 +101,6 @@
 .admin-shell .bg-\[\#000741\] { background: #000741 !important; box-shadow: none !important; }
 .admin-shell .bg-\[\#eaf3ff\], .admin-shell .bg-slate-100 { color: #087FD1 !important; background: #eef6ff !important; }
 .admin-shell .bg-\[\#e7f7f1\] { color: #168466 !important; background: #eaf9f3 !important; }
-.website-banner-scroll { animation: website-banner-scroll 16s linear infinite; }
-@keyframes website-banner-scroll { from { transform: translateX(110vw); } to { transform: translateX(-110vw); } }
-
-.website-banner-fade { animation: website-banner-fade 2.8s ease-in-out infinite; }
-@keyframes website-banner-fade { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
-
 /* Floating Announcement Card */
 .website-floating-card {
   position: fixed;
@@ -967,7 +961,7 @@ img {
   .digital-globe { filter: none; }
   .digital-globe__data-route { animation: none; stroke-dasharray: none; }
 }
-  /* Admin banner preview — mirrors public floating card pattern */
+  /* Admin banner preview ï¿½ mirrors public floating card pattern */
   .admin-banner-stage { width: 100%; }
   .admin-banner-stage__hint { margin-bottom: 10px; font-size: 11px; font-weight: 600; color: #64748b; }
   .admin-banner-stage__canvas {

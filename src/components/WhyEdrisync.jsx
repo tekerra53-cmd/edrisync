@@ -1,8 +1,9 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Activity, Award, DollarSign, ShieldCheck, TrendingUp, Users, CheckCircle } from 'lucide-react';
+import teamImage from '../assests/img/team.png';
 
-const IMAGE_URL = 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80';
+const IMAGE_URL = teamImage;
 
 const features = [
   {

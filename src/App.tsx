@@ -213,7 +213,7 @@ return (
         ) : view === 'about' ? (
           <Suspense fallback={null}><AboutPage onHome={goHome} onCareers={goCareers} /></Suspense>
         ) : view === 'caseStudies' ? (
-          <Suspense fallback={null}><CaseStudiesPage onHome={goHome} /></Suspense>
+          <Suspense fallback={null}><CaseStudiesPage onHome={goHome} onContact={() => goSection(ctaRef)} /></Suspense>
         ) : view === 'careers' ? (
           <Suspense fallback={null}><CareersPage onHome={goHome} /></Suspense>
         ) : view === 'job' ? (

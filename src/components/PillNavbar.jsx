@@ -225,7 +225,7 @@ export default function PillNavbar({ refs, announcementVisible = false, announce
                   onClick={() => handleNav({ action: () => refs?.goServiceDetail?.(service.serviceKey || service.label) })}
                   onMouseEnter={() => setHoveredService(service.label)}
                   onFocus={() => setHoveredService(service.label)}
-                  className="flex min-h-[42px] w-full items-center justify-between rounded-xl px-3 text-left text-[12px] font-semibold transition-colors"
+                  className="flex min-h-[46px] w-full items-center justify-between rounded-xl px-3 text-left text-[13px] font-bold leading-snug transition-colors"
                   style={isActiveService(service)
                     ? { backgroundColor: '#000741', color: '#ffffff' }
                     : hoveredService === service.label
@@ -252,7 +252,7 @@ export default function PillNavbar({ refs, announcementVisible = false, announce
                       onClick={() => handleNav({ action: () => refs?.goServiceDetail?.(subService) })}
                       onMouseEnter={() => setHoveredSubService(subService)}
                       onMouseLeave={() => setHoveredSubService(null)}
-                      className="flex min-h-[42px] w-full items-center rounded-xl px-3 text-left text-[12px] font-semibold transition-colors"
+                      className="flex min-h-[44px] w-full items-center rounded-xl px-3 py-2 text-left text-[13px] font-semibold leading-snug transition-colors"
                       style={hoveredSubService === subService
                         ? { backgroundColor: '#B1B6CE', color: '#000741' }
                         : { color: '#000741' }}
@@ -301,13 +301,13 @@ export default function PillNavbar({ refs, announcementVisible = false, announce
                     {item.dropdown && <ChevronDown className={`h-4 w-4 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />}
                   </button>
                   {item.dropdown && servicesOpen && (
-                    <div className="ml-3 border-l border-[#000741]/15 pl-2">
+                    <div className="ml-3 border-l-2 border-[#000741]/20 pl-2">
                       {serviceItems.map((service) => (
                         <div key={service.label}>
                           <div className="flex items-center">
                             <button
                               onClick={() => handleNav({ action: () => refs?.goServiceDetail?.(service.serviceKey || service.label) })}
-                              className="flex min-h-[42px] flex-1 items-center rounded-lg px-3 py-2 text-left text-xs font-medium text-[#000741] transition-all duration-300 hover:bg-[#ffffff]"
+                              className="flex min-h-[46px] flex-1 items-center rounded-lg px-3 py-2 text-left text-sm font-bold leading-snug text-[#000741] transition-all duration-300 hover:bg-[#f1f5f9]"
                             >
                               {service.label}
                             </button>
@@ -322,12 +322,12 @@ export default function PillNavbar({ refs, announcementVisible = false, announce
                             </button>
                           </div>
                           {expandedMobileService === service.label && (
-                            <ul className="ml-3 mb-2 border-l border-[#000741]/10 pl-2">
+                            <ul className="ml-3 mb-2 border-l-2 border-[#000741]/15 pl-2">
                               {service.subServices.map((subService) => (
                                 <li key={subService}>
                                   <button
                                     onClick={() => handleNav({ action: () => refs?.goServiceDetail?.(subService) })}
-                                    className="w-full rounded-lg px-3 py-2 text-left text-xs leading-snug text-[#526076] transition-colors hover:bg-[#ffffff] hover:text-[#000741]"
+                                    className="w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold leading-snug text-[#334155] transition-colors hover:bg-[#f1f5f9] hover:text-[#000741]"
                                   >
                                     {subService}
                                   </button>

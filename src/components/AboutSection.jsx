@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
+import aboutImage from '../assests/img/about-img.png';
 
-const ABOUT_IMAGE = 'https://edrisync.com/myapp/wp-content/uploads/2026/05/edrisync-hm1-img01.png';
+const ABOUT_IMAGE = aboutImage;
 
 export default function AboutSection({ sectionRef, onAbout }) {
   return (
     <section ref={sectionRef} className="relative overflow-hidden py-20 sm:py-24 lg:py-28" style={{ background: 'linear-gradient(135deg, #f7f9fd 0%, #ffffff 48%, #f3f7ff 100%)' }}>
-      {/* Decorative accents */}
       <div
         className="absolute -top-24 -left-24 w-80 h-80 rounded-full pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(21,87,234,0.12), transparent 70%)' }}
@@ -19,7 +19,6 @@ export default function AboutSection({ sectionRef, onAbout }) {
           paddingRight: 'clamp(1.5rem, 5%, 5rem)',
         }}
       >
-        {/* Image column */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -27,27 +26,24 @@ export default function AboutSection({ sectionRef, onAbout }) {
           transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
           className="relative"
         >
-          {/* Accent block behind image */}
           <div
             className="absolute -bottom-6 -left-6 w-36 h-36 rounded-3xl pointer-events-none"
             style={{ background: 'linear-gradient(135deg, #24a4dd, #273de7)', opacity: 0.18 }}
           />
 
-          <div className="relative rounded-2xl overflow-hidden" style={{ boxShadow: '0 24px 60px rgba(4,7,32,0.16)' }}>
+          <div className="relative overflow-hidden rounded-[28px]" style={{ boxShadow: '0 24px 60px rgba(4,7,32,0.16)' }}>
             <img
               src={ABOUT_IMAGE}
               alt="The EdriSync team"
               className="h-[340px] w-full object-cover lg:h-[500px]"
               draggable={false}
             />
-            {/* Gradient overlay at the bottom for depth */}
             <div
               className="absolute inset-x-0 bottom-0 h-24 pointer-events-none"
               style={{ background: 'linear-gradient(180deg, transparent, rgba(10,26,104,0.38))' }}
             />
           </div>
 
-          {/* Floating badge */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -69,14 +65,13 @@ export default function AboutSection({ sectionRef, onAbout }) {
           </motion.div>
         </motion.div>
 
-        {/* Content column */}
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
         >
-           <p className="text-xs uppercase tracking-[0.3em] font-medium" style={{ color: '#087fd1' }}>
+          <p className="text-xs uppercase tracking-[0.3em] font-medium" style={{ color: '#087fd1' }}>
             About EDRISYNC
           </p>
           <div className="w-12 h-1 rounded-full mt-3" style={{ background: 'linear-gradient(90deg, #6730ef, #0b82dc)' }} />
@@ -95,7 +90,6 @@ export default function AboutSection({ sectionRef, onAbout }) {
             We operate as an extension of your team, starting with your business problem, then connecting cybersecurity, governance, Microsoft enablement, and digital transformation into one coordinated roadmap.
           </p>
 
-          {/* CTA */}
           <div className="relative inline-block mt-9">
             <span
               className="absolute inset-0 rounded-xl animate-cta-pulse"

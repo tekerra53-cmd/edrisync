@@ -84,7 +84,7 @@ export default function IndustriesSection({ sectionRef }) {
         </motion.div>
 
         {/* Industries grid */}
-        <div className="mx-auto grid max-w-[1380px] grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {industries.map((industry, i) => {
             const Icon = industry.icon;
             return (

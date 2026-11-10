@@ -1,6 +1,6 @@
 import { getManagedContent, saveManagedContent } from './managedContent';
 
-export type AnnouncementType = 'text' | 'image' | 'gif' | 'animated_text';
+export type AnnouncementType = 'text' | 'image' | 'gif';
 export type AnnouncementStatus = 'draft' | 'scheduled' | 'published' | 'expired' | 'archived';
 export type AnnouncementPlacement = 'top_bar' | 'homepage_section';
 export type AnnouncementVisibility = 'all_pages' | 'homepage_only' | 'selected_pages';
@@ -36,6 +36,8 @@ export interface WebsiteBanner {
   enabled?: boolean; text?: string; imageUrl?: string; alt?: string; linkUrl?: string; size?: 'compact' | 'regular' | 'large'; animation?: 'none' | 'pulse' | 'scroll' | 'bounce'; backgroundColor?: string; textColor?: string; animateText?: boolean;
 }
 
+export const BANNER_DISMISS_COOLDOWN_MS = 10 * 60 * 1000;
+
 export const defaultWebsiteBanner: WebsiteBanner = {
   id: 'website-banner', title: '', type: 'text', status: 'draft', placement: 'top_bar', visibility: 'all_pages',
   content: { text: '', animationStyle: 'none', imageDisplayMode: 'fit', objectPosition: 'center', customHeight: 120 },
@@ -44,19 +46,74 @@ export const defaultWebsiteBanner: WebsiteBanner = {
   schedule: { startAt: null, endAt: null, timezone: 'Africa/Lagos' }, createdAt: '', updatedAt: '', enabled: false, text: '', imageUrl: '', alt: '', linkUrl: '', size: 'regular', animation: 'none', backgroundColor: '#000741', textColor: '#ffffff',
 };
 
+function getBannerDismissalKey(id: string) {
+  return `edrisync-announcement-dismissed:${id}`;
+}
+
+export function getBannerDismissalTimestamp(id: string, now = Date.now()): number | null {
+  if (typeof window === 'undefined') return null;
+
+  const key = getBannerDismissalKey(id);
+  const raw = window.localStorage.getItem(key);
+  if (!raw) return null;
+
+  try {
+    const value = JSON.parse(raw);
+    if (typeof value?.dismissedAt !== 'number') {
+      window.localStorage.removeItem(key);
+      return null;
+    }
+
+    if (now - value.dismissedAt >= BANNER_DISMISS_COOLDOWN_MS) {
+      window.localStorage.removeItem(key);
+      return null;
+    }
+
+    return value.dismissedAt;
+  } catch {
+    window.localStorage.removeItem(key);
+    return null;
+  }
+}
+
+export function isBannerDismissed(id: string, now = Date.now()) {
+  return getBannerDismissalTimestamp(id, now) !== null;
+}
+
+export function dismissBanner(id: string, now = Date.now()) {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(getBannerDismissalKey(id), JSON.stringify({ dismissedAt: now }));
+}
+
 // Converts the original banner settings into the shared announcement contract.
 function normalizeBanner(raw: any): WebsiteBanner {
   if (raw?.content && raw?.schedule && raw?.display) return { ...defaultWebsiteBanner, ...raw, content: { ...defaultWebsiteBanner.content, ...raw.content }, cta: { ...defaultWebsiteBanner.cta, ...raw.cta }, display: { ...defaultWebsiteBanner.display, ...raw.display }, schedule: { ...defaultWebsiteBanner.schedule, ...raw.schedule } };
   const now = new Date().toISOString();
   return {
-    ...defaultWebsiteBanner, id: raw?.id || 'website-banner', title: raw?.text || '', type: raw?.type === 'image' ? (String(raw?.imageUrl || '').toLowerCase().includes('.gif') ? 'gif' : 'image') : raw?.animation && raw.animation !== 'none' ? 'animated_text' : 'text', status: raw?.enabled ? 'published' : 'draft',
-    placement: raw?.placement === 'below_nav' ? 'top_bar' : 'top_bar', content: { text: raw?.text || '', mediaUrl: raw?.imageUrl || '', mediaAlt: raw?.alt || '', animationStyle: raw?.animation === 'scroll' || raw?.animation === 'bounce' ? 'slide' : raw?.animation === 'pulse' ? 'fade' : 'none', imageDisplayMode: 'fit', objectPosition: 'center', customHeight: 120 }, cta: { enabled: Boolean(raw?.linkUrl), label: 'Learn more', url: raw?.linkUrl || '', openInNewTab: false }, createdAt: now, updatedAt: now,
+    ...defaultWebsiteBanner,
+    id: raw?.id || 'website-banner',
+    title: raw?.text || '',
+    type: raw?.type === 'image' ? (String(raw?.imageUrl || '').toLowerCase().includes('.gif') ? 'gif' : 'image') : 'text',
+    status: raw?.enabled ? 'published' : 'draft',
+    placement: raw?.placement === 'below_nav' ? 'top_bar' : 'top_bar',
+    content: {
+      text: raw?.text || '',
+      mediaUrl: raw?.imageUrl || '',
+      mediaAlt: raw?.alt || '',
+      animationStyle: 'none',
+      imageDisplayMode: 'fit',
+      objectPosition: 'center',
+      customHeight: 120,
+    },
+    cta: { enabled: Boolean(raw?.linkUrl), label: 'Learn more', url: raw?.linkUrl || '', openInNewTab: false },
+    createdAt: now,
+    updatedAt: now,
   };
 }
 
 export async function getWebsiteBanner() { return normalizeBanner(await getManagedContent<any>('website_banner', defaultWebsiteBanner)); }
 export function saveWebsiteBanner(banner: WebsiteBanner) {
-  const type = banner.type === 'image' && String(banner.content.mediaUrl || '').toLowerCase().includes('.gif') ? 'gif' : banner.type === 'text' && banner.content.animationStyle && banner.content.animationStyle !== 'none' ? 'animated_text' : banner.type;
+  const type = banner.type === 'image' && String(banner.content.mediaUrl || '').toLowerCase().includes('.gif') ? 'gif' : banner.type;
   return saveManagedContent('website_banner', { ...banner, type, updatedAt: new Date().toISOString() });
 }
 

@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import { WebsiteBanner as Announcement, isAnnouncementActive } from '../services/websiteBanner';
+import { BANNER_DISMISS_COOLDOWN_MS, dismissBanner, getBannerDismissalTimestamp, isBannerDismissed, WebsiteBanner as Announcement, isAnnouncementActive } from '../services/websiteBanner';
 
 function safeHref(value?: string) {
+  const candidate = (value || '').trim();
+  if (!candidate) return '';
+
+  if (/^(\/|\?|#)/.test(candidate) || /^(mailto|tel):/i.test(candidate)) {
+    return candidate;
+  }
+
   try {
-    const url = new URL(value || '', window.location.origin);
-    return ['http:', 'https:'].includes(url.protocol) ? value : '';
+    const url = new URL(candidate, window.location.origin);
+    return ['http:', 'https:'].includes(url.protocol) ? candidate : '';
   } catch {
     return '';
   }
@@ -25,8 +32,30 @@ export default function WebsiteBanner({
 
   useEffect(() => {
     setMounted(true);
-    setDismissed(sessionStorage.getItem(`edrisync-announcement-dismissed:${banner.id}`) === '1');
+    setDismissed(isBannerDismissed(banner.id));
   }, [banner.id]);
+
+  useEffect(() => {
+    if (!dismissed) return;
+
+    const dismissedAt = getBannerDismissalTimestamp(banner.id);
+    if (dismissedAt === null) {
+      setDismissed(false);
+      return;
+    }
+
+    const remaining = BANNER_DISMISS_COOLDOWN_MS - (Date.now() - dismissedAt);
+    if (remaining <= 0) {
+      setDismissed(false);
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setDismissed(false);
+    }, remaining);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [banner.id, dismissed]);
 
   useEffect(() => {
     const check = () => {
@@ -59,7 +88,6 @@ export default function WebsiteBanner({
   const media = banner.type === 'image' || banner.type === 'gif';
   // The public banner is a compact floating card (overflow hidden). Full-viewport
   // scroll animation moves text outside the card, so keep motion contained.
-  const animate = banner.type === 'animated_text' && banner.content.animationStyle === 'fade' ? 'website-banner-fade' : '';
   const heading = banner.content.heading || banner.title;
   const body = banner.content.text || banner.content.description || banner.description;
   const hasText = Boolean(heading || body);
@@ -89,7 +117,7 @@ export default function WebsiteBanner({
 
         {(!media || hasText) && hasText && (
           <div className="floating-card-text">
-            <div className={animate}>
+            <div>
               {heading && <p className="floating-card-heading">{heading}</p>}
               {body && <p className="floating-card-body">{body}</p>}
             </div>
@@ -111,7 +139,7 @@ export default function WebsiteBanner({
           <button
             type="button"
             onClick={() => {
-              sessionStorage.setItem(`edrisync-announcement-dismissed:${banner.id}`, '1');
+              dismissBanner(banner.id);
               setDismissed(true);
             }}
             aria-label="Dismiss announcement"

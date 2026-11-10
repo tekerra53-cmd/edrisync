@@ -232,7 +232,7 @@ function CybersecurityLayout({ service, onServices, onHome }) {
           <div className="mx-auto max-w-7xl"><div className="mb-12 max-w-xl"><span className="text-xs font-semibold uppercase tracking-[0.28em]" style={{ color: service.accent }}>How we work</span><h2 className="mt-4 text-3xl font-light sm:text-4xl">A practical path from first signal to lasting capability.</h2></div><div className="grid gap-8 md:grid-cols-4">{service.phases.map((phase, index) => <div key={phase} className="relative border-t border-white/20 pt-5"><h3 className="text-xl font-medium">{phase}</h3><p className="mt-3 text-sm leading-relaxed text-white/55">A focused stage with clear decisions, useful artefacts, and measurable progress.</p>{index < service.phases.length - 1 && <ArrowRight className="absolute right-0 top-5 hidden h-5 w-5 text-white/30 md:block" />}</div>)}</div></div>
         </section>
 
-        <section className="px-6 py-20 text-center lg:py-28"><Network className="mx-auto mb-5 h-8 w-8" style={{ color: service.accent }} /><h2 className="mx-auto max-w-2xl text-3xl font-light sm:text-4xl">Ready to make this service work for your organization?</h2><p className="mx-auto mt-5 max-w-xl text-slate-600">Let’s talk through where you are, what is changing, and the next practical step.</p><button onClick={onHome} className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5" style={{ background: service.gradient }}>Start a conversation <ArrowRight className="h-4 w-4" /></button></section>
+        <section className="px-6 py-20 text-center lg:py-28"><Network className="mx-auto mb-5 h-8 w-8" style={{ color: service.accent }} /><h2 className="mx-auto max-w-2xl text-3xl font-light sm:text-4xl">Ready to make this service work for your organization?</h2><p className="mx-auto mt-5 max-w-xl text-slate-600">Let’s talk through where you are, what is changing, and the next practical step.</p><button onClick={onContact || onHome} className="mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5" style={{ background: service.gradient }}>Start a conversation <ArrowRight className="h-4 w-4" /></button></section>
       </main>
     </div>
   );
@@ -264,7 +264,7 @@ function GRCLayout({ service, onServices, onHome }) {
         <section className="bg-slate-50 px-6 py-24 lg:py-32"><div className="mx-auto max-w-5xl"><span className="text-xs font-semibold uppercase tracking-[0.28em]" style={{ color: service.color }}>Key Capabilities</span><h2 className="mt-4 text-4xl font-light mb-12">What makes the difference</h2><div className="grid gap-6 md:grid-cols-2">{service.capabilities.map((capability, index) => <motion.div key={capability} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.05 }} className="flex gap-4 p-6 bg-white rounded-xl border border-slate-200 hover:border-slate-300 transition-colors"><div className="flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center font-semibold text-white" style={{ backgroundColor: service.color }}>{index + 1}</div><div><h3 className="font-semibold text-lg">{capability}</h3></div></motion.div>)}</div></div></section>
         <section className="px-6 py-24 lg:py-32"><div className="mx-auto max-w-5xl"><span className="text-xs font-semibold uppercase tracking-[0.28em]" style={{ color: service.color }}>Expected Outcomes</span><h2 className="mt-4 text-4xl font-light mb-12">Measurable results</h2><div className="space-y-4">{service.outcomes.map((outcome, index) => <motion.div key={outcome} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} className="flex gap-4 p-4 border-b-2 border-slate-200 last:border-b-0"><Check className="h-5 w-5 shrink-0 mt-0.5" style={{ color: service.color }} /><p className="text-lg text-slate-700">{outcome}</p></motion.div>)}</div></div></section>
         <section className="px-6 py-24 lg:py-32" style={{ backgroundColor: service.color }}><div className="mx-auto max-w-5xl"><span className="text-xs font-semibold uppercase tracking-[0.28em] text-white/80">Implementation Path</span><h2 className="mt-4 text-4xl font-light text-white mb-16">Our phased approach</h2><div className="grid grid-cols-1 md:grid-cols-2 gap-8">{service.phases.map((phase, index) => <motion.div key={phase} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }} className="bg-white/10 backdrop-blur rounded-2xl p-8 border border-white/20"><Check className="mb-4 h-6 w-6 text-white/75" /><h3 className="text-2xl font-light text-white mb-3">{phase}</h3><p className="text-white/70">Strategic milestones and deliverables tailored to your organization's maturity and needs.</p></motion.div>)}</div></div></section>
-        <section className="px-6 py-20 text-center lg:py-24"><h2 className="mx-auto max-w-2xl text-4xl font-light">Let's discuss your GRC maturity</h2><p className="mx-auto mt-6 max-w-xl text-lg text-slate-600">Understanding where you stand and where you want to be.</p><button onClick={onHome} className="mt-10 inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5" style={{ backgroundColor: service.color }}>Start the conversation <ArrowRight className="h-4 w-4" /></button></section>
+        <section className="px-6 py-20 text-center lg:py-24"><h2 className="mx-auto max-w-2xl text-4xl font-light">Let's discuss your GRC maturity</h2><p className="mx-auto mt-6 max-w-xl text-lg text-slate-600">Understanding where you stand and where you want to be.</p><button onClick={onContact || onHome} className="mt-10 inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5" style={{ backgroundColor: service.color }}>Start the conversation <ArrowRight className="h-4 w-4" /></button></section>
       </main>
     </div>
   );
@@ -303,16 +303,16 @@ export default function ServiceDetailPage({ serviceKey, onHome, onServices, onSe
   let page;
   switch (serviceKey) {
     case 'GRC & Compliance':
-      page = <GRCLayoutPro service={service} onServices={onServices} onHome={onHome} />;
+      page = <GRCLayoutPro service={service} onServices={onServices} onHome={onHome} onContact={onContact} />;
       break;
     case 'Microsoft & Digital Workplace':
-      page = <MicrosoftLayoutPro service={service} onServices={onServices} onHome={onHome} />;
+      page = <MicrosoftLayoutPro service={service} onServices={onServices} onHome={onHome} onContact={onContact} />;
       break;
     case 'Digital Transformation':
-      page = <DigitalTransformationLayoutPro service={service} onServices={onServices} onHome={onHome} />;
+      page = <DigitalTransformationLayoutPro service={service} onServices={onServices} onHome={onHome} onContact={onContact} />;
       break;
     default:
-      page = <CybersecurityLayout service={service} onServices={onServices} onHome={onHome} />;
+      page = <CybersecurityLayout service={service} onServices={onServices} onHome={onHome} onContact={onContact} />;
   }
 
   return <>{page}<ServiceEnhancements serviceKey={serviceKey} /></>;

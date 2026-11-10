@@ -124,7 +124,7 @@ export default function PortfolioSection({ sectionRef, onViewMore }) {
           <p className="mt-5 max-w-2xl text-sm leading-6 [text-align:justify] [text-align-last:left] text-slate-600">A selection of security, governance, Microsoft, and transformation programs delivered for organizations ready to operate with more confidence.</p>
         </motion.div>
 
-        <div className="mx-auto max-w-6xl">
+        <div className="w-full">
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)]">
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.65 }} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_30px_rgba(4,7,32,0.06)] transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(4,7,32,0.12)]">
               <div className="relative h-64 overflow-hidden sm:h-72"><img src={featured.image} alt={featured.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" draggable={false} /><div className="absolute bottom-5 left-5 rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#000741]">Featured project</div></div>
