@@ -1,11 +1,18 @@
 import { motion } from 'framer-motion';
-import { Shield, Settings, Target } from 'lucide-react';
+import { Shield, Settings, Target, Users } from 'lucide-react';
 
 const items = [
   {
     icon: Shield,
     title: 'Our Vision',
     desc: 'To be the trusted advisory partner that helps organizations build secure, compliant, and digitally enabled businesses through integrated technology strategy and execution.',
+    accent: 'linear-gradient(135deg, #000741 0%, #2857b8 100%)',
+    glow: '#2857b8',
+  },
+  {
+    icon: Target,
+    title: 'Our Mission',
+    desc: 'To help organizations solve business and technology challenges through practical implementation, clear advice and responsible management of technology and risk.',
     accent: 'linear-gradient(135deg, #000741 0%, #2857b8 100%)',
     glow: '#2857b8',
   },
@@ -17,9 +24,9 @@ const items = [
     glow: '#2857b8',
   },
   {
-    icon: Target,
-    title: 'Our Commitment',
-    desc: 'We stay focused on outcomes that matter: resilient operations, confident teams, and technology investments that deliver measurable value for your organisation.',
+    icon: Users,
+    title: 'Our Community',
+    desc: 'We collaborate with clients, partners and local communities to share knowledge, build capability and create lasting positive impact through technology.',
     accent: 'linear-gradient(135deg, #000741 0%, #2857b8 100%)',
     glow: '#2857b8',
   },
@@ -52,7 +59,7 @@ export default function VisionSection() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4 xl:gap-8">
           {items.map((item, i) => {
             const Icon = item.icon;
             return (

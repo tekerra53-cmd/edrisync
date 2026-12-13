@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { projects } from './PortfolioSection';
+import CaseStudyImage from './CaseStudyImage';
 
 function CaseStudyVisual({ project }) {
   const Icon = project.icon;
   if (project.image) {
-    return <img src={project.image} alt={project.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" draggable={false} />;
+    return <CaseStudyImage project={project} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />;
   }
 
   return (
@@ -39,7 +40,7 @@ export default function CaseStudiesPage({ onHome, onContact }) {
               <motion.article key={project.title} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: index * 0.08 }} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_30px_rgba(4,7,32,0.05)] transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(4,7,32,0.12)]">
                 <div className="h-64 overflow-hidden"><CaseStudyVisual project={project} /></div>
                 <div className="p-7">
-                  <div className="flex items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: project.accent }}><span className="flex items-center gap-2"><Icon className="h-3.5 w-3.5" /> {project.category}</span><span className="text-slate-400">{project.year}</span></div>
+                  <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: project.accent }}><span className="flex items-center gap-2"><Icon className="h-3.5 w-3.5" /> {project.category}</span></div>
                   <h2 className="mt-5 text-2xl font-light text-[#000741]">{project.title}</h2>
                   <p className="mt-4 leading-7 [text-align:justify] [text-align-last:left] text-slate-600">{project.desc}</p>
                   <div className="mt-6 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-medium text-slate-500">{tag}</span>)}</div>

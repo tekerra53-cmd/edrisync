@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Code2, FileCheck, Landmark, Settings } from 'lucide-react';
 import { getManagedContent } from '../services/managedContent';
+import CaseStudyImage, { caseStudyImages } from './CaseStudyImage';
 
 export const projects = [
   {
     title: 'Secure Cloud Migration',
     category: 'Cybersecurity',
     desc: 'A secure migration from legacy infrastructure to Microsoft Azure with Defender for Cloud coverage and no security incidents after launch.',
-    image: 'https://edrisync.com/myapp/wp-content/uploads/2025/11/hm2-img01.webp',
+    image: caseStudyImages.cybersecurity,
     tags: ['Azure', 'Security', 'Microsoft'],
     year: '2025',
     icon: Code2,
@@ -18,7 +19,7 @@ export const projects = [
     title: 'GRC Framework Implementation',
     category: 'GRC & Compliance',
     desc: 'An IT governance and risk framework aligned with ISO 27001 and local regulatory requirements, delivered in six months.',
-    image: 'https://edrisync.com/myapp/wp-content/uploads/2025/11/hm2-img02.webp',
+    image: caseStudyImages.grc,
     tags: ['ISO 27001', 'Risk management', 'Audit'],
     year: '2025',
     icon: FileCheck,
@@ -28,7 +29,7 @@ export const projects = [
     title: 'Microsoft 365 & Defender Deployment',
     category: 'Microsoft Enablement',
     desc: 'A secure Microsoft 365 environment with Defender XDR and Conditional Access, reducing incident response from hours to minutes.',
-    image: 'https://edrisync.com/myapp/wp-content/uploads/2025/11/hm3-img03.webp',
+    image: caseStudyImages.microsoft,
     tags: ['M365', 'Defender', 'Identity'],
     year: '2024',
     icon: Landmark,
@@ -38,7 +39,7 @@ export const projects = [
     title: 'Process Automation Transformation',
     category: 'Digital Transformation',
     desc: 'Procurement and HR workflows automated with Power Platform, cutting processing time by 70% and removing paper bottlenecks.',
-    image: 'https://edrisync.com/myapp/wp-content/uploads/2025/11/hm3-img04.webp',
+    image: caseStudyImages.transformation,
     tags: ['Automation', 'Power Platform', 'Process'],
     year: '2024',
     icon: Settings,
@@ -48,11 +49,11 @@ export const projects = [
     title: 'Identity & Access Modernization',
     category: 'Cybersecurity',
     desc: 'A practical identity program that simplified access, strengthened authentication, and gave leadership a clearer view of risk.',
+    image: caseStudyImages.identity,
     tags: ['Identity', 'Zero Trust', 'Access'],
     year: '2024',
     icon: Code2,
     accent: '#000741',
-    visual: true,
   },
 ];
 
@@ -73,9 +74,8 @@ function getProjectIcon(project) {
 function ProjectMeta({ project }) {
   const Icon = getProjectIcon(project);
   return (
-    <div className="flex items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: project.accent }}>
+    <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: project.accent }}>
       <span className="flex items-center gap-2"><Icon className="h-3.5 w-3.5" /> {project.category}</span>
-      <span className="text-slate-400">{project.year}</span>
     </div>
   );
 }
@@ -90,7 +90,7 @@ function ProjectTags({ project }) {
 function ProjectVisual({ project, className }) {
   const Icon = getProjectIcon(project);
   return project.image ? (
-    <div className={className}><img src={project.image} alt={project.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" draggable={false} /></div>
+    <div className={className}><CaseStudyImage project={project} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
   ) : (
     <div className={`${className} flex items-center justify-center bg-[#000741]`}>
       <div className="w-full max-w-[210px] rounded-xl border border-white/20 bg-white/10 p-5 text-white backdrop-blur-sm">
@@ -129,7 +129,7 @@ export default function PortfolioSection({ sectionRef, onViewMore }) {
         <div className="w-full">
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)]">
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.65 }} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_30px_rgba(4,7,32,0.06)] transition-shadow duration-300 hover:shadow-[0_20px_50px_rgba(4,7,32,0.12)]">
-              <div className="relative h-64 overflow-hidden sm:h-72"><img src={featured.image} alt={featured.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" draggable={false} /><div className="absolute bottom-5 left-5 rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#000741]">Featured project</div></div>
+              <div className="relative h-64 overflow-hidden sm:h-72"><CaseStudyImage project={featured} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" /><div className="absolute bottom-5 left-5 rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#000741]">Featured project</div></div>
               <div className="p-7 sm:p-8"><ProjectMeta project={featured} /><h3 className="mt-5 text-3xl font-light leading-tight text-[#000741]">{featured.title}</h3><p className="mt-4 leading-7 [text-align:justify] [text-align-last:left] text-slate-600">{featured.desc}</p><div className="mt-6"><ProjectTags project={featured} /></div></div>
             </motion.div>
 

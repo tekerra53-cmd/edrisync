@@ -39,8 +39,8 @@ export interface WebsiteBanner {
 export const BANNER_DISMISS_COOLDOWN_MS = 10 * 60 * 1000;
 
 export const defaultWebsiteBanner: WebsiteBanner = {
-  id: 'website-banner', title: 'Cloud Security Playbook', type: 'text', status: 'published', placement: 'top_bar', visibility: 'all_pages',
-  content: { heading: 'Cloud Security Playbook is live', text: 'Grab the free guide', animationStyle: 'none', imageDisplayMode: 'fit', objectPosition: 'center', customHeight: 120 },
+  id: 'website-banner', title: '', type: 'text', status: 'draft', placement: 'top_bar', visibility: 'all_pages',
+  content: { heading: '', text: '', animationStyle: 'none', imageDisplayMode: 'fit', objectPosition: 'center', customHeight: 120 },
   cta: { enabled: false, label: 'Download free', url: '', openInNewTab: false },
   display: { isDismissible: true, showOnDesktop: true, showOnTablet: true, showOnMobile: true, showOnTV: true },
   schedule: { startAt: null, endAt: null, timezone: 'Africa/Lagos' }, createdAt: '', updatedAt: '', enabled: false, text: '', imageUrl: '', alt: '', linkUrl: '', size: 'regular', animation: 'none', backgroundColor: '#000741', textColor: '#ffffff',
