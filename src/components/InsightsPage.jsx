@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Clock, Shield, FileCheck, Landmark, Settings, TrendingUp, X } from 'lucide-react';
 import { getManagedContent } from '../services/managedContent';
+import zeroTrustImage from '../assests/img/image_2187030d.jpg';
+import regulatoryReadinessImage from '../assests/img/Regulatory Readiness Workspace.png';
+import microsoftDefenderImage from '../assests/img/Focused Cybersecurity Team in Blue Light.png';
+import processMaturityImage from '../assests/img/Holographic Process Maturity Workspace.png';
 
 export const defaultPosts = [
   {
@@ -19,7 +23,7 @@ Start by mapping the applications and data that matter most. Identify who needs 
 The next step is to make device and workload signals part of the decision. A managed, compliant device can receive a different level of access from an unknown or out-of-date endpoint. In a Microsoft environment, identity, endpoint, and security signals can be brought together to strengthen those decisions.
 
 Roll out changes in stages: observe current access patterns, pilot policies with a small group, resolve legitimate exceptions, and expand gradually. Measure outcomes such as risky sign-ins blocked, unmanaged devices restricted, and time taken to revoke access. Zero Trust is a continuous operating model: review the policies as the organisation, its threats, and its technology change.`,
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
+    image: zeroTrustImage,
     accent: '#B1B6CE',
   },
   {
@@ -36,7 +40,7 @@ Create a simple evidence register. For each control, record where the evidence l
 Run a readiness review before the formal audit. Sample the evidence, check that approvals and dates are present, and speak with control owners about how the process works in practice. Where a gap appears, record the risk, agree an owner and due date, and retain proof of remediation.
 
 After the audit, capture recurring findings and use them to improve the control environment. A consistent cycle of ownership, evidence, review, and remediation reduces surprises and helps compliance become part of normal operations.`,
-    image: 'https://images.unsplash.com/photo-1512758117926-5019c9d0b9b5?auto=format&fit=crop&w=800&q=80',
+    image: regulatoryReadinessImage,
     accent: '#4ADE80',
   },
   {
@@ -53,7 +57,7 @@ Next, establish a baseline for devices and collaboration. Keep endpoints managed
 Defender XDR can help bring signals from endpoints, identities, email, and cloud applications into one incident view. The value comes from configuring the tools around your response process: decide who triages alerts, how incidents are escalated, and which actions can be automated safely.
 
 Prioritise improvements by risk and validate them with regular reviews. Track coverage, investigate exceptions, and test the response workflow. Security settings are most effective when they are maintained as the tenant and the organisation evolve.`,
-    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80',
+    image: microsoftDefenderImage,
     accent: '#B1B6CE',
   },
   {
@@ -70,7 +74,7 @@ Start by understanding the current process from the people who use it. Record ha
 Then simplify the process before automating it. Introduce a consistent digital workflow, clarify ownership, and connect the systems that hold the required information. Automate repetitive steps only after exceptions and controls are understood.
 
 Finally, measure the results and keep improving. Use a small set of operational measures, review them with process owners, and make it easy for staff to report friction. Sustainable transformation is a sequence of practical changes, supported by people, governance, and technology.`,
-    image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80',
+    image: processMaturityImage,
     accent: '#B1B6CE',
   },
   {

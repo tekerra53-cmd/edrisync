@@ -35,9 +35,9 @@ const serviceKeys = {
 };
 
 const socials = [
-  { Icon: LinkedinIcon, label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-  { Icon: TwitterIcon, label: 'Twitter', href: 'https://x.com/' },
-  { Icon: FacebookIcon, label: 'Facebook', href: 'https://www.facebook.com/' },
+  { Icon: LinkedinIcon, label: 'LinkedIn', href: 'https://www.linkedin.com/company/edrisync/', active: true },
+  { Icon: TwitterIcon, label: 'X', active: false },
+  { Icon: FacebookIcon, label: 'Facebook', active: false },
 ];
 
 export default function Footer({ refs }) {
@@ -96,7 +96,24 @@ export default function Footer({ refs }) {
               <span className="flex items-center gap-3"><MapPin className="h-4 w-4 text-[#B1B6CE]" /> Lagos, Nigeria</span>
             </div>
             <div className="mt-9 flex items-center gap-2">
-              {socials.map(({ Icon, label, href }) => <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-slate-300 transition-all hover:border-[#B1B6CE] hover:bg-[#B1B6CE] hover:text-[#000741]"><Icon className="h-4 w-4" /></a>)}
+              {socials.map(({ Icon, label, href, active }) => {
+                const className = `flex h-10 w-10 items-center justify-center rounded-full border ${
+                  active
+                    ? 'border-white/15 text-slate-300 transition-all hover:border-[#B1B6CE] hover:bg-[#B1B6CE] hover:text-[#000741]'
+                    : 'cursor-not-allowed border-white/10 text-slate-500 opacity-50'
+                }`;
+                const icon = <Icon className="h-4 w-4" />;
+
+                return active ? (
+                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className={className}>
+                    {icon}
+                  </a>
+                ) : (
+                  <span key={label} role="img" aria-label={`${label} link not available yet`} title={`${label} link not available yet`} className={className}>
+                    {icon}
+                  </span>
+                );
+              })}
             </div>
           </div>
           {columns.map((column) => (

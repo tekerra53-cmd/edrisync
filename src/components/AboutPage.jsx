@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Cloud, Compass, Cpu, Eye, Handshake, Heart, Lightbulb, Lock, ShieldCheck, Target, Workflow } from 'lucide-react';
+import teamworkImage from '../assests/img/Build, Innovate, Grow Teamwork.png';
+import officeWorkspaceImage from '../assests/img/Collaborative Teamwork in a Modern Office.png';
+import officeCollaborationImage from '../assests/img/Collaborative Tech Office in Action.png';
 
 const IMG_SYSTEM = 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80';
-const IMG_TEAM = 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80';
-const IMG_DESK = 'https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=900&q=80';
-const IMG_MEETING = 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80';
+const IMG_TEAM = teamworkImage;
+const IMG_DESK = officeWorkspaceImage;
+const IMG_MEETING = officeCollaborationImage;
 const accent = 'linear-gradient(135deg, #000741 0%, #2857b8 100%)';
 
 const principles = [

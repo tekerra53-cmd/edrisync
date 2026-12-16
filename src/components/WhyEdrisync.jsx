@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Activity, Award, DollarSign, ShieldCheck, TrendingUp, Users, CheckCircle } from 'lucide-react';
-import teamImage from '../assests/img/team.png';
+import teamImage from '../assests/img/Build, Innovate, Grow Teamwork.png';
 
 const IMAGE_URL = teamImage;
 

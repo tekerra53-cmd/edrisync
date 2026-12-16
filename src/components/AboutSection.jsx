@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ShieldCheck, ArrowRight } from 'lucide-react';
-import aboutImage from '../assests/img/about-img.png';
+import aboutImage from '../assests/img/Build, Innovate, Grow Teamwork.png';
 
 const ABOUT_IMAGE = aboutImage;
 
