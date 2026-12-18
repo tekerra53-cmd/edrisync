@@ -314,7 +314,7 @@ export default function CTASection({ sectionRef }) {
                   </label>
                 </div>
 
-                <p className="text-xs leading-5 text-gray-500">By sending this request, you agree to our <a href="/privacy-policy" className="underline hover:text-[#087fd1]">Privacy Policy</a>.</p>
+                <p className="text-xs leading-5 text-gray-500">By submitting this form you acknowledge our <a href="/privacy-policy" className="underline hover:text-[#087fd1]">Privacy Policy</a>.</p>
 
                 <button
                   type="submit"
